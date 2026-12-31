@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Chia tien hoa don khi di an nhom: nhap tong tien, so nguoi, tip, phi ship - biet moi nguoi tra bao nhieu" />
     <title>Chia Tien Hoa Don — Công cụ online miễn phí, riêng tư</title>
+    <link data-trunk rel="css" href="src/style.css" />
+    <link data-trunk rel="rust" data-wasm-opt="0" />
   </head>
   <body>
+    <noscript>Hãy bật JavaScript để trình duyệt nạp WebAssembly.</noscript>
     <div class="app">
       <header class="hero">
         <div class="hero-badge">🍜</div>
@@ -14,14 +17,14 @@
         <p class="hero-sub">Ăn chung một bàn, ai cũng ngại tính tiền? Nhập tổng bill, số người là ra ngay phần mỗi người.</p>
         <span class="privacy">🔒 Chạy 100% trên trình duyệt — dữ liệu không rời máy bạn</span>
       </header>
-      <main>
+      <main id="app">
       <section class="card">
         <h2>Thông tin hóa đơn</h2>
         <div class="grid grid-2">
-          <div class="field"><label>Tổng tiền hóa đơn (đ)</label><input type="number" id="total" value="600000" min="0" inputmode="numeric"></div>
-          <div class="field"><label>Số người</label><input type="number" id="people" value="4" min="1"></div>
-          <div class="field"><label>Tip (%)</label><input type="number" id="tip" value="5" min="0" step="1"></div>
-          <div class="field"><label>Phụ phí / ship (đ)</label><input type="number" id="extra" value="0" min="0" inputmode="numeric"></div>
+          <div class="field"><label for="total">Tổng tiền hóa đơn (đ)</label><input type="number" id="total" value="600000" min="0" inputmode="numeric"></div>
+          <div class="field"><label for="people">Số người</label><input type="number" id="people" value="4" min="1"></div>
+          <div class="field"><label for="tip">Tip (%)</label><input type="number" id="tip" value="5" min="0" step="1"></div>
+          <div class="field"><label for="extra">Phụ phí / ship (đ)</label><input type="number" id="extra" value="0" min="0" inputmode="numeric"></div>
         </div>
         <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="round" style="width:auto"> <span>Làm tròn lên 1.000đ cho dễ chuyển khoản</span></label>
       </section>
@@ -39,6 +42,5 @@
       </footer>
     </div>
     <div id="toast" class="toast" role="status"></div>
-    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
